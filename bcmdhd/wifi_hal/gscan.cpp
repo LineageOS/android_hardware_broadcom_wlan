@@ -1357,10 +1357,12 @@ public:
         wifi_pno_result_t *res = (wifi_pno_result_t *) event.get_vendor_data();
         for (i = 0; i < num; i++) {
             if (res[i].flags == PNO_SSID_FOUND) {
-                memcpy(mResults[i].ssid, res[i].ssid, res[i].ssid_len);
+                u8 sl = res[i].ssid_len;
+                if (sl > DOT11_MAX_SSID_LEN) sl = DOT11_MAX_SSID_LEN;
+                memcpy(mResults[i].ssid, res[i].ssid, sl);
                 memcpy(mResults[i].bssid, res[i].bssid, sizeof(mac_addr));
 
-                mResults[i].ssid[res[i].ssid_len] = '\0';
+                mResults[i].ssid[sl] = '\0';
                 mResults[i].channel = res[i].channel;
                 mResults[i].rssi = res[i].rssi;
             }
